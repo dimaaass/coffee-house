@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee House — Твой идеальный кофе каждый день</title>
+<meta name="description" content="Coffee House — уютная кофейня с отборным кофе и свежей выпечкой.">
+<style>
+:root{
+  --dark:#2b1a12;
+  --brown:#4a2c1d;
+  --mid:#7a4b2f;
+  --beige:#f3e9dc;
+  --sand:#e3cfb4;
+  --accent:#c98b4f;
+  --text:#3a2619;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--beige);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1140px,92%);margin:0 auto}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+
+/* Шапка */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;padding:18px 0}
+header.scrolled{background:rgba(43,26,18,.96);padding:12px 0;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,serif;font-size:1.6rem;color:var(--beige);letter-spacing:1px}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{color:var(--beige);font-size:.95rem;position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:.3s}
+nav a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;cursor:pointer;width:32px;height:24px;position:relative}
+.burger span,.burger::before,.burger::after{content:"";position:absolute;left:0;width:100%;height:3px;background:var(--beige);border-radius:2px;transition:.3s}
+.burger::before{top:0}.burger span{top:10px}.burger::after{bottom:0}
+
+/* Главный экран */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;color:var(--beige);
+  background:
+    linear-gradient(100deg,rgba(30,17,11,.92) 0%,rgba(30,17,11,.65) 55%,rgba(30,17,11,.25) 100%),
+    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat,
+    linear-gradient(135deg,#2b1a12,#7a4b2f);
+}
+.hero-content{max-width:620px;padding-top:70px}
+.tag{display:inline-block;color:var(--accent);letter-spacing:3px;text-transform:uppercase;font-size:.8rem;margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:22px}
+.hero p{font-size:1.15rem;color:var(--sand);margin-bottom:36px;max-width:500px}
+.btn{display:inline-block;background:var(--accent);color:var(--dark);padding:16px 38px;border-radius:50px;font-weight:700;letter-spacing:.5px;transition:.3s;border:2px solid var(--accent)}
+.btn:hover{background:transparent;color:var(--beige);transform:translateY(-3px)}
+.btn.ghost{background:transparent;color:var(--beige);border-color:var(--sand);margin-left:12px}
+.btn.ghost:hover{background:var(--beige);color:var(--dark)}
+
+/* Секции */
+section{padding:100px 0}
+.title{text-align:center;margin-bottom:56px}
+.title small{color:var(--mid);letter-spacing:3px;text-transform:uppercase;font-size:.8rem}
+.title h2{font-size:clamp(2rem,4vw,2.9rem);color:var(--brown);margin-top:10px}
+.title::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin:20px auto 0}
+
+/* Меню */
+#menu{background:var(--beige)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#fffaf2;border-radius:20px;padding:34px 28px;box-shadow:0 8px 28px rgba(74,44,29,.1);transition:.35s;border:1px solid var(--sand)}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(74,44,29,.2)}
+.icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--brown),var(--mid));display:grid;place-items:center;font-size:1.9rem;margin-bottom:20px}
+.card h3{font-size:1.45rem;color:var(--brown);margin-bottom:8px}
+.card p{color:#6b5444;font-size:.95rem;min-height:48px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px dashed var(--sand)}
+.price b{font-size:1.4rem;color:var(--mid);font-family:Georgia,serif}
+.price span{font-size:.85rem;color:#8a7260}
+
+/* О кофейне */
+#about{background:var(--dark);color:var(--beige)}
+#about .title h2{color:var(--beige)}
+#about .title small{color:var(--accent)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-img{
+  min-height:420px;border-radius:24px;position:relative;
+  background:linear-gradient(rgba(43,26,18,.2),rgba(43,26,18,.2)),
+  url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80") center/cover,
+  linear-gradient(135deg,var(--mid),var(--brown));
+  box-shadow:0 20px 50px rgba(0,0,0,.4)
+}
+.about-text p{color:var(--sand);margin-bottom:18px}
+.stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+.stats div b{display:block;font-family:Georgia,serif;font-size:2.2rem;color:var(--accent)}
+.stats div span{font-size:.85rem;color:var(--sand)}
+
+/* Контакты */
+#contacts{background:var(--sand)}
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.contact{background:var(--beige);padding:32px 22px;border-radius:18px;text-align:center;transition:.3s}
+.contact:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(74,44,29,.18)}
+.contact .ci{font-size:2rem;margin-bottom:12px}
+.contact h3{font-size:1.1rem;color:var(--brown);margin-bottom:6px}
+.contact p{font-size:.95rem;color:#6b5444}
+
+footer{background:var(--dark);color:var(--sand);text-align:center;padding:30px 0;font-size:.9rem}
+
+/* Анимация появления */
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+
+/* Адаптив */
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .contacts{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr}
+  .about-img{min-height:300px}
+}
+@media(max-width:700px){
+  .burger{display:block}
+  nav{position:fixed;top:0;right:-100%;width:75%;max-width:300px;height:100vh;background:var(--dark);padding:90px 30px;transition:.4s}
+  nav.open{right:0;box-shadow:-10px 0 30px rgba(0,0,0,.4)}
+  nav ul{flex-direction:column;gap:24px}
+  nav a{font-size:1.1rem}
+  .burger.active::before{transform:rotate(45deg);top:10px}
+  .burger.active span{opacity:0}
+  .burger.active::after{transform:rotate(-45deg);bottom:10px}
+  .burger{z-index:60}
+  section{padding:70px 0}
+  .grid,.contacts{grid-template-columns:1fr}
+  .btn.ghost{margin:14px 0 0}
+  .hero{background-position:70% center}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <a href="#home" class="logo">Coffee<span>House</span></a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <span class="tag">Кофейня Coffee House</span>
+        <h1>Твой идеальный кофе каждый день</h1>
+        <p>Свежеобжаренные зёрна, внимательные бариста и уютная атмосфера — всё, чтобы ваше утро началось правильно.</p>
+        <a href="#menu" class="btn">Посмотреть меню</a>
+        <a href="#contacts" class="btn ghost">Как нас найти</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <div class="title reveal">
+        <small>Наше меню</small>
+        <h2>Кофе, который хочется повторить</h2>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon">☕</div>
+          <h3>Эспрессо</h3>
+          <p>Насыщенный крепкий кофе с плотной золотистой пенкой.</p>
+          <div class="price"><b>900 ₸</b><span>40 мл</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🥛</div>
+          <h3>Капучино</h3>
+          <p>Эспрессо, нежное молоко и воздушная молочная пенка.</p>
+          <div class="price"><b>1 400 ₸</b><span>250 мл</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🍵</div>
+          <h3>Латте</h3>
+          <p>Мягкий и сливочный вкус с большим количеством молока.</p>
+          <div class="price"><b>1 600 ₸</b><span>350 мл</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="icon">💧</div>
+          <h3>Американо</h3>
+          <p>Классический эспрессо, разбавленный горячей водой.</p>
+          <div class="price"><b>1 100 ₸</b><span>250 мл</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🍫</div>
+          <h3>Мокка</h3>
+          <p>Кофе, горячий шоколад и молоко со взбитыми сливками.</p>
+          <div class="price"><b>1 800 ₸</b><span>300 мл</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🧊</div>
+          <h3>Айс-латте</h3>
+          <p>Освежающий холодный кофе со льдом и молоком.</p>
+          <div class="price"><b>1 700 ₸</b><span>400 мл</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="title reveal">
+        <small>О кофейне</small>
+        <h2>Место, где всегда пахнет кофе</h2>
+      </div>
+      <div class="about">
+        <div class="about-img reveal"></div>
+        <div class="about-text reveal">
+          <p>Coffee House — это уютное пространство для работы, встреч и неспешных разговоров. Мы работаем с проверенными поставщиками и обжариваем зерно небольшими партиями, чтобы вы получали свежий вкус в каждой чашке.</p>
+          <p>Наши бариста постоянно совершенствуют мастерство и готовят напитки с заботой о каждом госте. К кофе у нас всегда есть свежая выпечка и десерты собственного производства.</p>
+          <div class="stats">
+            <div><b>5+</b><span>лет работы</span></div>
+            <div><b>12</b><span>сортов зерна</span></div>
+            <div><b>10 000+</b><span>довольных гостей</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <div class="title reveal">
+        <small>Контакты</small>
+        <h2>Приходите в гости</h2>
+      </div>
+      <div class="contacts">
+        <div class="contact reveal"><div class="ci">📍</div><h3>Адрес</h3><p>г. Астана, ул. Кенесары, 40</p></div>
+        <div class="contact reveal"><div class="ci">📞</div><h3>Телефон</h3><p><a href="tel:+77001234567">+7 700 123 45 67</a></p></div>
+        <div class="contact reveal"><div class="ci">🕗</div><h3>Режим работы</h3><p>Ежедневно<br>08:00 — 23:00</p></div>
+        <div class="contact reveal"><div class="ci">✉️</div><h3>Email</h3><p><a href="mailto:hello@coffeehouse.kz">hello@coffeehouse.kz</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© <span id="year"></span> Coffee House. Все права защищены.</div>
+</footer>
+
+<script>
+  // Шапка при прокрутке
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 50);
+  window.addEventListener('scroll', onScroll); onScroll();
+
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    nav.classList.toggle('open');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('active');
+    nav.classList.remove('open');
+  }));
+
+  // Плавное появление блоков
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
